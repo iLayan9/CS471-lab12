@@ -46,6 +46,7 @@ from apps.bookmodule import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('books/', include('apps.bookmodule.urls')),
+    path('users/', include('apps.usermodule.urls')),
 ]
 
 #lab11
@@ -55,4 +56,5 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('books/', include('apps.bookmodule.urls')),
+    path('users/', include('apps.usermodule.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

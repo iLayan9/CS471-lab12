@@ -1,0 +1,23 @@
+{% extends "bookmodule/layouts/base.html" %}
+{% block title %} Login {% endblock title %}
+{% block content %}
+
+<h2>Login</h2>
+
+{% if messages %}
+    {% for message in messages %}
+        <p style="color: red">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<form method="post" action="">
+    {% csrf_token %}
+    <label>Username:</label><br>
+    <input type="text" name="username"><br><br>
+    <label>Password:</label><br>
+    <input type="password" name="password"><br><br>
+    <button type="submit">Login</button>
+    <a href="/users/register">Don't have an account? Register</a>
+</form>
+
+{% endblock content %}

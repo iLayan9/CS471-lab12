@@ -294,11 +294,16 @@ def lab10_p2_deletebook(request, id):
 #lab11
 
 from .models import Book, Publisher, Author, Address, Student
+#lab12
 
+from django.contrib.auth.decorators import login_required
+
+@login_required(login_url='/users/login')
 def lab11_students(request):
     students = Student.objects.all()
     return render(request, 'bookmodule/lab11_students.html', {'students': students})
 
+@login_required(login_url='/users/login')
 def lab11_addstudent(request):
     if request.method == 'POST':
         form = StudentForm(request.POST)
@@ -309,6 +314,7 @@ def lab11_addstudent(request):
         form = StudentForm()
     return render(request, 'bookmodule/lab11_addstudent.html', {'form': form})
 
+@login_required(login_url='/users/login')
 def lab11_editstudent(request, id):
     student = Student.objects.get(id=id)
     if request.method == 'POST':
@@ -320,6 +326,7 @@ def lab11_editstudent(request, id):
         form = StudentForm(instance=student)
     return render(request, 'bookmodule/lab11_editstudent.html', {'form': form})
 
+@login_required(login_url='/users/login')
 def lab11_deletestudent(request, id):
     student = Student.objects.get(id=id)
     student.delete()
@@ -328,10 +335,12 @@ def lab11_deletestudent(request, id):
 from .models import Book, Publisher, Author, Address, Student, Address2, Student2, Product
 from .forms import BookForm, StudentForm, Student2Form
 
+@login_required(login_url='/users/login')
 def lab11_students2(request):
     students = Student2.objects.all()
     return render(request, 'bookmodule/lab11_students2.html', {'students': students})
 
+@login_required(login_url='/users/login')
 def lab11_addstudent2(request):
     if request.method == 'POST':
         form = Student2Form(request.POST)
@@ -342,6 +351,7 @@ def lab11_addstudent2(request):
         form = Student2Form()
     return render(request, 'bookmodule/lab11_addstudent2.html', {'form': form})
 
+@login_required(login_url='/users/login')
 def lab11_editstudent2(request, id):
     student = Student2.objects.get(id=id)
     if request.method == 'POST':
@@ -353,6 +363,7 @@ def lab11_editstudent2(request, id):
         form = Student2Form(instance=student)
     return render(request, 'bookmodule/lab11_editstudent2.html', {'form': form})
 
+@login_required(login_url='/users/login')
 def lab11_deletestudent2(request, id):
     student = Student2.objects.get(id=id)
     student.delete()
@@ -361,10 +372,12 @@ def lab11_deletestudent2(request, id):
 
 from .forms import BookForm, StudentForm, Student2Form, ProductForm
 
+@login_required(login_url='/users/login')
 def lab11_products(request):
     products = Product.objects.all()
     return render(request, 'bookmodule/lab11_products.html', {'products': products})
 
+@login_required(login_url='/users/login')
 def lab11_addproduct(request):
     if request.method == 'POST':
         form = ProductForm(request.POST, request.FILES)
@@ -375,6 +388,7 @@ def lab11_addproduct(request):
         form = ProductForm()
     return render(request, 'bookmodule/lab11_addproduct.html', {'form': form})
 
+@login_required(login_url='/users/login')
 def lab11_editproduct(request, id):
     product = Product.objects.get(id=id)
     if request.method == 'POST':
@@ -386,7 +400,9 @@ def lab11_editproduct(request, id):
         form = ProductForm(instance=product)
     return render(request, 'bookmodule/lab11_editproduct.html', {'form': form, 'product': product})
 
+@login_required(login_url='/users/login')
 def lab11_deleteproduct(request, id):
     product = Product.objects.get(id=id)
     product.delete()
     return redirect('/books/lab11/products')
+
